@@ -1,0 +1,11 @@
+{{ define "main" }}
+<nav class="breadcrumb" aria-label="breadcrumb">
+  <a href="{{ "/" | relURL }}">Home</a> &gt; {{ .Title }}
+</nav>
+<article>
+  {{ .Content }}
+</article>
+<p class="back-link">
+  <a href="{{ "/" | relURL }}">&larr; Back to Home</a>
+</p>
+{{ end }}

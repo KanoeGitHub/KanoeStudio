@@ -1,0 +1,127 @@
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ if .IsHome }}{{ .Site.Title }} - {{ .Site.Params.tagline }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
+
+  {{ $desc := .Site.Params.description -}}
+  {{ if .Description -}}
+    {{ $desc = .Description -}}
+  {{ else if and .IsPage .Summary -}}
+    {{ $desc = .Summary | plainify | replaceRE "\\s+" " " | replaceRE "^ | $" "" | truncate 140 -}}
+  {{ end -}}
+
+  {{ $ogTitle := .Site.Title -}}
+  {{ if not .IsHome -}}
+    {{ $ogTitle = .Title -}}
+  {{ end -}}
+  {{ $ogImage := "img/avatar.jpg" | absURL -}}
+
+  <meta name="description" content="{{ $desc }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="icon" type="image/png" href="{{ "favicon.png" | relURL }}">
+  <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
+
+  <meta property="og:site_name" content="{{ .Site.Title }}">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:title" content="{{ $ogTitle }}">
+  <meta property="og:description" content="{{ $desc }}">
+  <meta property="og:image" content="{{ $ogImage }}">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{ $ogTitle }}">
+  <meta name="twitter:description" content="{{ $desc }}">
+  <meta name="twitter:image" content="{{ $ogImage }}">
+
+  {{- $sameAs := slice -}}
+  {{- with .Site.Params.links.blog }}{{- $sameAs = $sameAs | append . -}}{{- end -}}
+  {{- with .Site.Params.links.music }}{{- $sameAs = $sameAs | append . -}}{{- end -}}
+  {{- with .Site.Params.links.github }}{{- $sameAs = $sameAs | append . -}}{{- end -}}
+  {{- with .Site.Params.links.twitter }}{{- $sameAs = $sameAs | append . -}}{{- end -}}
+  {{- $author := dict "@type" "Person" "name" .Site.Params.author "url" .Site.BaseURL "image" $ogImage -}}
+  {{- if gt (len $sameAs) 0 -}}
+    {{- $author = merge $author (dict "sameAs" $sameAs) -}}
+  {{- end -}}
+
+  {{- if .IsHome -}}
+    {{- $website := dict
+      "@context" "https://schema.org"
+      "@type" "WebSite"
+      "name" .Site.Title
+      "url" .Site.BaseURL
+      "description" $desc
+      "inLanguage" (.Site.LanguageCode | default "ja")
+      "author" $author
+    -}}
+  <script type="application/ld+json">{{ $website | jsonify | safeJS }}</script>
+
+    {{- $appItems := slice -}}
+    {{- range $i, $p := .Site.Data.products -}}
+      {{- $prodURL := $.Site.BaseURL -}}
+      {{- if $p.page_url -}}
+        {{- $prodURL = $p.page_url | absURL -}}
+      {{- else if $p.links -}}
+        {{- $prodURL = (index $p.links 0).url -}}
+      {{- end -}}
+      {{- $app := dict
+        "@type" "SoftwareApplication"
+        "name" $p.name
+        "description" $p.summary
+        "operatingSystem" $p.os
+        "applicationCategory" $p.category
+        "url" $prodURL
+        "author" (dict "@type" "Person" "name" $.Site.Params.author "url" $.Site.BaseURL)
+      -}}
+      {{- $appItems = $appItems | append (dict "@type" "ListItem" "position" (add $i 1) "item" $app) -}}
+    {{- end -}}
+    {{- $itemList := dict
+      "@context" "https://schema.org"
+      "@type" "ItemList"
+      "name" "Products"
+      "itemListElement" $appItems
+    -}}
+  <script type="application/ld+json">{{ $itemList | jsonify | safeJS }}</script>
+  {{- else if .IsPage -}}
+    {{- $webpage := dict
+      "@context" "https://schema.org"
+      "@type" "WebPage"
+      "name" .Title
+      "url" .Permalink
+      "description" $desc
+      "inLanguage" (.Site.LanguageCode | default "ja")
+    -}}
+  <script type="application/ld+json">{{ $webpage | jsonify | safeJS }}</script>
+    {{- $breadcrumb := dict
+      "@context" "https://schema.org"
+      "@type" "BreadcrumbList"
+      "itemListElement" (slice
+        (dict "@type" "ListItem" "position" 1 "name" .Site.Title "item" .Site.BaseURL)
+        (dict "@type" "ListItem" "position" 2 "name" .Title "item" .Permalink)
+      )
+    -}}
+  <script type="application/ld+json">{{ $breadcrumb | jsonify | safeJS }}</script>
+    {{- range .Site.Data.products -}}
+      {{- if and .page_url (eq .page_url $.RelPermalink) -}}
+        {{- $storeLinks := slice -}}
+        {{- range .links -}}
+          {{- $storeLinks = $storeLinks | append .url -}}
+        {{- end -}}
+        {{- $app := dict
+          "@context" "https://schema.org"
+          "@type" "SoftwareApplication"
+          "name" .name
+          "description" .summary
+          "operatingSystem" .os
+          "applicationCategory" .category
+          "url" $.Permalink
+          "author" $author
+        -}}
+        {{- if gt (len $storeLinks) 0 -}}
+          {{- $app = merge $app (dict "sameAs" $storeLinks) -}}
+        {{- end -}}
+  <script type="application/ld+json">{{ $app | jsonify | safeJS }}</script>
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+</head>

@@ -1,0 +1,36 @@
+{{ define "main" }}
+<nav class="breadcrumb" aria-label="breadcrumb">
+  <a href="{{ "/" | relURL }}">Home</a> &gt; {{ .Title }}
+</nav>
+<section>
+  <h1>{{ .Title }}</h1>
+  {{ .Scratch.Set "currentYear" "" }}
+  {{ range .Site.Data.updates }}
+    {{ $year := substr .date 0 4 }}
+    {{ if ne $year ($.Scratch.Get "currentYear") }}
+      {{ if ne ($.Scratch.Get "currentYear") "" }}
+  </ul>
+      {{ end }}
+      {{ $.Scratch.Set "currentYear" $year }}
+  <h2>{{ $year }}</h2>
+  <ul class="updates">
+    {{ end }}
+    <li>
+      <time datetime="{{ .date }}">{{ .date }}</time>
+      <span>
+        {{ if .url -}}
+        <a href="{{ .url | relURL }}">{{ .text }}</a>
+        {{- else -}}
+        {{ .text }}
+        {{- end }}
+      </span>
+    </li>
+  {{ end }}
+  {{ if ne ($.Scratch.Get "currentYear") "" }}
+  </ul>
+  {{ end }}
+</section>
+<p class="back-link">
+  <a href="{{ "/" | relURL }}">&larr; Back to Home</a>
+</p>
+{{ end }}

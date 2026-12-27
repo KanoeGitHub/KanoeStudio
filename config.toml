@@ -1,0 +1,32 @@
+baseURL = "https://kanoe.studio/"
+languageCode = "ja"
+hasCJKLanguage = true
+title = "Kanoe Studio"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  tagline = "Software development & tools."
+  author = "Kanoe"
+  description = "Kanoe Studio 公式ホームページ。個人開発アプリ・Chrome拡張機能・更新情報・各種リンクをまとめています。"
+
+[params.links]
+  blog = "https://blog.kanoe.studio/"
+  music = "https://3ops.kanoe.studio/"
+  github = "https://github.com/KanoeGitHub"
+  twitter = "https://twitter.com/KanoeTweet"
+
+[outputFormats]
+  [outputFormats.LLMS]
+    mediaType = "text/plain"
+    baseName = "llms"
+    isPlainText = true
+    notAlternative = true
+
+[outputs]
+  home = ["HTML", "LLMS"]
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true

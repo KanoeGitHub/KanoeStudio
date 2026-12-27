@@ -1,0 +1,82 @@
+{{ define "main" }}
+<section>
+  <h1>こんにちは</h1>
+  <p class="muted">個人開発アプリ・ツール・更新情報をまとめています。</p>
+</section>
+
+<section>
+  <h2>Products</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Platform</th>
+          <th>Page</th>
+          <th>Store / Download</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{ range .Site.Data.products }}
+        <tr>
+          <td>
+            <strong>{{ .name }}</strong>
+            {{ with .summary }}<div class="muted prod-summary">{{ . }}</div>{{ end }}
+          </td>
+          <td>{{ .platform }}</td>
+          <td>
+            {{ if .page_url -}}
+            <a href="{{ .page_url | relURL }}">{{ .page_label | default "詳細・規約" }}</a>
+            {{- else -}}
+            <span class="muted">&mdash;</span>
+            {{- end }}
+          </td>
+          <td>
+            {{ if .links -}}
+              {{ range $i, $link := .links -}}
+                {{ if gt $i 0 }}<span class="link-sep">/</span>{{ end -}}
+                <a href="{{ $link.url }}">{{ $link.label }}</a>
+              {{- end }}
+            {{- else -}}
+            <span class="muted">&mdash;</span>
+            {{- end }}
+          </td>
+        </tr>
+        {{ end }}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Updates</h2>
+  <ul class="updates">
+    {{ range first 5 .Site.Data.updates }}
+    <li>
+      <time datetime="{{ .date }}">{{ .date }}</time>
+      <span>
+        {{ if .url -}}
+        <a href="{{ .url | relURL }}">{{ .text }}</a>
+        {{- else -}}
+        {{ .text }}
+        {{- end }}
+      </span>
+    </li>
+    {{ end }}
+  </ul>
+  <p class="updates-more">
+    <a class="btn-link" href="{{ "updates/" | relURL }}">過去の更新</a>
+  </p>
+</section>
+
+<section>
+  <h2>About</h2>
+  <p>趣味でたまにアプリ作ったり、音楽作ったりしてる一般人</p>
+  <ul>
+    <li>技術記事・雑記: <a href="{{ .Site.Params.links.blog }}">blog.kanoe.studio</a></li>
+    <li>音楽制作: <a href="{{ .Site.Params.links.music }}">3ops.kanoe.studio</a></li>
+    <li>GitHub: <a href="{{ .Site.Params.links.github }}">KanoeGitHub</a></li>
+    <li>X (Twitter): <a href="{{ .Site.Params.links.twitter }}">@KanoeTweet</a></li>
+  </ul>
+</section>
+{{ end }}

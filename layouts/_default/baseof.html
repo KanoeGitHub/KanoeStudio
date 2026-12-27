@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.LanguageCode | default "ja" }}">
+  {{- partial "head.html" . -}}
+  <body>
+    <div class="wrap">
+      <header>
+        <a class="site-title" href="{{ "/" | relURL }}">KANOE STUDIO</a>
+        <nav aria-label="Primary">
+          <a href="{{ .Site.Params.links.blog }}">Blog</a>
+          <a href="{{ .Site.Params.links.music }}">音楽</a>
+          <a href="{{ .Site.Params.links.github }}">GitHub</a>
+          <a href="{{ .Site.Params.links.twitter }}">X</a>
+        </nav>
+      </header>
+      <main>
+        {{- block "main" . }}{{- end }}
+      </main>
+      <footer>
+        &copy; {{ now.Format "2006" }} {{ .Site.Title }}
+      </footer>
+    </div>
+  </body>
+</html>

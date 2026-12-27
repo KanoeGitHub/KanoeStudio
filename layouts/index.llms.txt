@@ -1,0 +1,20 @@
+# {{ .Site.Title }}
+
+> {{ .Site.Params.description }}
+
+- URL: {{ .Site.BaseURL }}
+- Author: {{ .Site.Params.author }}
+- Language: {{ .Site.LanguageCode | default "ja" }}
+- Blog: {{ .Site.Params.links.blog }}
+- Music (3ops): {{ .Site.Params.links.music }}
+- GitHub: {{ .Site.Params.links.github }}
+- X (Twitter): {{ .Site.Params.links.twitter }}
+- Sitemap: {{ "sitemap.xml" | absURL }}
+
+## Products
+{{ range .Site.Data.products }}
+- **{{ .name }}** ({{ .platform }}){{ with .summary }}: {{ . }}{{ end }}{{ with .page_url }} - Page: {{ . | absURL }}{{ end }}{{ range .links }} - {{ .label }}: {{ .url }}{{ end }}{{ end }}
+
+## Product Pages & Policies
+{{ range .Site.RegularPages }}
+- [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ . }}{{ end }}{{ end }}

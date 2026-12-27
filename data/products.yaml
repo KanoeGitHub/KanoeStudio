@@ -1,0 +1,34 @@
+- name: DAIFUKUCHO
+  summary: "オフライン完結の資産記録・推移管理アプリ"
+  platform: iOS / macOS
+  os: "iOS, macOS"
+  category: "FinanceApplication"
+  page_url: /daifukucho/
+  page_label: 詳細・規約
+  links:
+    - label: App Store
+      url: "https://apps.apple.com/jp/app/daifukucho/id6842686627"
+
+- name: 工数メモ
+  summary: "ローカル完結の工数記録・タスク進捗・日報作成アプリ"
+  platform: macOS / Windows
+  os: "macOS, Windows"
+  category: "ProductivityApplication"
+  page_url: /man_hour_memo/
+  page_label: 詳細・規約
+  links:
+    - label: App Store
+      url: "https://apps.apple.com/jp/app/%E5%B7%A5%E6%95%B0%E3%83%A1%E3%83%A2/id6804382155?mt=12"
+    - label: MS Store
+      url: "https://apps.microsoft.com/detail/9nlxz6rgzl23?hl=ja-JP&gl=JP"
+
+- name: Scroll Element Capture
+  summary: "ページ内のスクロール可能領域全体を撮影する拡張機能"
+  platform: Chrome Extension
+  os: "Chrome"
+  category: "BrowserApplication"
+  page_url: ""
+  page_label: ""
+  links:
+    - label: Chrome Web Store
+      url: "https://chromewebstore.google.com/detail/scroll-element-capture/gihcgmefokbbpmchkeihmccccjmcfcmo?hl=ja&authuser=0"
